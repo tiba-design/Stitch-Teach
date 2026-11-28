@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Stitch &amp; Teach · Cairo University Veterinary Medicine</title>
 <style>
 :root{
@@ -25,14 +25,23 @@
   --shadow-hover:0 12px 26px rgba(10,35,66,.12);
 }
 
-*{box-sizing:border-box;margin:0}
+*,*::before,*::after{box-sizing:border-box;margin:0}
+
+html{
+  -webkit-text-size-adjust:100%;
+  scroll-behavior:smooth;
+}
 
 body{
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   background:var(--bg);
   color:var(--ink);
   line-height:1.6;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
   -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
 }
 
 .serif,h1,h2,h3{
@@ -42,8 +51,8 @@ body{
 .top{
   background:var(--navy-deep);
   color:#dbe6f5;
-  font-size:12px;
-  letter-spacing:.1em;
+  font-size:clamp(10.5px,2.5vw,12px);
+  letter-spacing:.08em;
   text-align:center;
   padding:11px 16px;
   padding-top:max(11px,env(safe-area-inset-top));
@@ -55,10 +64,10 @@ body{
   background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 58%,var(--teal) 135%);
   color:#fff;
   text-align:center;
-  padding:60px 20px 92px;
+  padding:clamp(44px,7vw,68px) 20px clamp(76px,10vw,100px);
   position:relative;
 }
-.hero:after{
+.hero::after{
   content:"";
   position:absolute;
   left:0;right:0;bottom:0;
@@ -66,18 +75,20 @@ body{
   background:linear-gradient(90deg,var(--gold),var(--gold-soft),var(--gold));
 }
 .seal{
-  width:68px;height:68px;
+  width:clamp(58px,8vw,72px);
+  height:clamp(58px,8vw,72px);
   border-radius:50%;
   border:2px solid var(--gold);
-  display:grid;place-items:center;
-  margin:0 auto 20px;
-  font-size:28px;
+  display:grid;
+  place-items:center;
+  margin:0 auto 18px;
+  font-size:clamp(24px,4vw,30px);
   color:var(--gold-soft);
   background:rgba(255,255,255,.06);
   box-shadow:0 8px 24px rgba(0,0,0,.18);
 }
 h1{
-  font-size:clamp(38px,8vw,62px);
+  font-size:clamp(34px,6vw,60px);
   font-weight:700;
   letter-spacing:.01em;
   line-height:1.12;
@@ -86,21 +97,25 @@ h1{
 .tag{
   font-style:italic;
   color:var(--gold-soft);
-  font-size:17.5px;
-  margin-bottom:12px;
+  font-size:clamp(15px,2.4vw,18px);
+  margin-bottom:10px;
+  padding:0 8px;
 }
 .dept{
-  font-size:14px;
+  font-size:clamp(13px,2vw,14.5px);
   color:#e2ecf8;
   opacity:.96;
+  padding:0 8px;
 }
 
 .wrap{
-  max-width:880px;
+  width:100%;
+  max-width:960px;
   margin:-46px auto 0;
-  padding:0 18px 44px;
+  padding:0 clamp(14px,3vw,24px) 44px;
   position:relative;
   z-index:2;
+  flex:1;
 }
 
 .welcome-card{
@@ -108,26 +123,26 @@ h1{
   border:1px solid var(--line);
   border-top:4px solid var(--teal);
   border-radius:var(--radius-lg);
-  padding:24px 26px;
+  padding:clamp(20px,3.5vw,28px) clamp(18px,4vw,32px);
   margin-bottom:22px;
   box-shadow:var(--shadow-card);
   text-align:center;
 }
 .welcome-card h2{
   color:var(--navy);
-  font-size:22px;
+  font-size:clamp(20px,3vw,24px);
   margin-bottom:8px;
 }
 .welcome-card p{
   color:var(--mute);
-  font-size:14.5px;
-  max-width:680px;
+  font-size:clamp(14px,1.9vw,15px);
+  max-width:720px;
   margin:0 auto 8px;
 }
 .welcome-card .share-note{
   color:var(--teal);
   font-weight:700;
-  font-size:14px;
+  font-size:clamp(13.5px,1.8vw,14.5px);
   margin-bottom:0;
 }
 
@@ -146,7 +161,7 @@ h1{
   align-items:center;
   justify-content:space-between;
   gap:14px;
-  padding:22px 26px;
+  padding:clamp(18px,2.8vw,24px) clamp(18px,3.2vw,28px);
   background:#fff;
   border:0;
   border-bottom:1px solid var(--line);
@@ -157,21 +172,26 @@ h1{
 .main:hover{
   background:#fafbfd;
 }
+.main:focus-visible{
+  outline:2px solid var(--teal);
+  outline-offset:-2px;
+}
 .main-spacer{
   width:38px;
   flex-shrink:0;
 }
 .main-center{
   flex:1;
+  min-width:0;
   text-align:center;
 }
 .main h2{
-  font-size:25px;
+  font-size:clamp(20px,3.2vw,26px);
   color:var(--navy);
   text-align:center;
 }
 .main .meta{
-  font-size:13.5px;
+  font-size:clamp(12.5px,1.8vw,14px);
   color:var(--mute);
   margin-top:3px;
   text-align:center;
@@ -196,7 +216,9 @@ h1{
   transform:rotate(-90deg);
 }
 
-.body-panel{padding:20px 24px 24px}
+.body-panel{
+  padding:clamp(16px,2.8vw,24px);
+}
 .collapsed .body-panel{display:none}
 
 .search{position:relative;margin-bottom:14px}
@@ -222,14 +244,20 @@ h1{
   top:50%;
   transform:translateY(-50%);
   color:var(--mute);
+  pointer-events:none;
 }
 
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.filters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:16px;
+}
 .chip{
   border:1px solid var(--line);
   background:#fff;
   color:var(--mute);
-  padding:6px 14px;
+  padding:7px 14px;
   border-radius:999px;
   font-size:12.5px;
   font-weight:600;
@@ -252,9 +280,15 @@ h1{
   margin-bottom:12px;
   display:flex;
   justify-content:space-between;
+  align-items:center;
+  gap:8px;
   font-weight:600;
 }
-.list{display:flex;flex-direction:column;gap:10px}
+.list{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
 
 .row{
   display:flex;
@@ -283,7 +317,13 @@ h1{
   display:grid;place-items:center;
   flex-shrink:0;
 }
-.row-title{font-weight:600;font-size:15.5px;flex:1}
+.row-title{
+  font-weight:600;
+  font-size:clamp(14px,2vw,15.5px);
+  flex:1;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
 .pill{
   font-size:11px;
   font-weight:700;
@@ -300,11 +340,22 @@ h1{
   font-weight:700;
   font-size:13px;
   flex-shrink:0;
+  white-space:nowrap;
+}
+
+.empty-state{
+  text-align:center;
+  padding:28px 16px;
+  color:var(--mute);
+  font-size:14px;
+  border:1px dashed var(--line);
+  border-radius:12px;
+  background:#fbfcfe;
 }
 
 /* قسم جدول الطلبة الاحترافي */
 .team-wrap{
-  padding:28px 24px 26px;
+  padding:clamp(22px,3.5vw,30px) clamp(16px,3.2vw,26px);
 }
 .gh{
   display:flex;
@@ -327,7 +378,7 @@ h1{
   border-radius:999px;
 }
 .gh h2{
-  font-size:24px;
+  font-size:clamp(21px,3vw,25px);
   color:var(--navy);
   margin-top:2px;
 }
@@ -345,36 +396,39 @@ h1{
   border:1px solid var(--line);
   border-radius:var(--radius-md);
   overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
   background:#fff;
 }
 table{
   width:100%;
   border-collapse:collapse;
-  font-size:14.5px;
-  min-width:460px;
+  font-size:clamp(13px,1.9vw,14.5px);
+  min-width:360px;
 }
 thead th{
   background:linear-gradient(180deg,#f7f9fc 0%,#eef3f9 100%);
   color:var(--navy);
   font-weight:700;
-  font-size:13.5px;
+  font-size:clamp(12.5px,1.8vw,13.5px);
   padding:13px 14px;
   border-bottom:2px solid var(--line);
   text-align:right;
+  white-space:nowrap;
 }
 thead th:first-child,tbody td:first-child{
   text-align:center;
-  width:56px;
+  width:52px;
 }
 thead th:last-child,tbody td:last-child{
   text-align:center;
-  width:165px;
+  width:155px;
 }
 tbody td{
   padding:12px 14px;
   border-bottom:1px solid #edf2f7;
   color:var(--ink);
   transition:background .15s ease;
+  overflow-wrap:anywhere;
 }
 tbody tr:nth-child(even) td{
   background:#fbfcfe;
@@ -398,19 +452,20 @@ tbody td:first-child .idx-pill{
 tbody td:last-child .code-pill{
   display:inline-block;
   font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-  font-size:13px;
+  font-size:clamp(11.5px,1.7vw,13px);
   font-weight:600;
   color:var(--navy);
   background:var(--bg);
   border:1px solid var(--line);
-  padding:3px 9px;
+  padding:3px 8px;
   border-radius:7px;
   letter-spacing:.02em;
+  white-space:nowrap;
 }
 
 .note{
   text-align:center;
-  font-size:13px;
+  font-size:clamp(12px,1.7vw,13px);
   color:var(--mute);
   margin:8px 0 26px;
   padding:0 10px;
@@ -421,11 +476,11 @@ tbody td:last-child .code-pill{
   background:linear-gradient(180deg,var(--navy) 0%,var(--navy-deep) 100%);
   color:#dce7f5;
   border-top:4px solid var(--gold);
-  padding:34px 20px 38px;
-  padding-bottom:max(38px,env(safe-area-inset-bottom));
+  padding:32px 20px 36px;
+  padding-bottom:max(36px,env(safe-area-inset-bottom));
 }
 .footer-inner{
-  max-width:880px;
+  max-width:960px;
   margin:0 auto;
   display:flex;
   flex-direction:column;
@@ -450,8 +505,9 @@ tbody td:last-child .code-pill{
   margin:2px 0;
 }
 .footer-org{
-  font-size:13px;
+  font-size:clamp(12px,1.8vw,13px);
   color:#c5d4e8;
+  padding:0 8px;
 }
 .footer-copy{
   font-size:12px;
@@ -459,18 +515,55 @@ tbody td:last-child .code-pill{
   margin-top:2px;
 }
 
+/* تحسينات الموبايل */
 @media (max-width:600px){
-  .hero{padding:48px 18px 84px}
-  .main{padding:18px}
-  .main-spacer{display:none}
-  .main h2{font-size:21px}
-  .row{flex-wrap:wrap;gap:8px 12px}
-  .row-title{flex:1 1 calc(100% - 46px);font-size:14.5px}
-  .pill{margin-right:44px}
-  .go{margin-right:auto}
-  .team-wrap{padding:22px 16px}
-  table{font-size:13.5px;min-width:410px}
-  thead th,tbody td{padding:10px 10px}
+  .wrap{
+    margin-top:-38px;
+  }
+  .main{
+    padding:16px;
+    gap:10px;
+  }
+  .main-spacer{
+    display:none;
+  }
+  .chev{
+    width:34px;
+    height:34px;
+  }
+  .row{
+    flex-wrap:wrap;
+    gap:8px 10px;
+    padding:12px 14px;
+  }
+  .row-title{
+    flex:1 1 calc(100% - 44px);
+  }
+  .pill{
+    margin-left:42px;
+  }
+  .go{
+    margin-left:auto;
+  }
+  thead th,tbody td{
+    padding:10px 8px;
+  }
+  thead th:first-child,tbody td:first-child{
+    width:40px;
+  }
+  thead th:last-child,tbody td:last-child{
+    width:auto;
+  }
+}
+
+/* تحسينات الشاشات الكبيرة */
+@media (min-width:900px){
+  .list{
+    gap:12px;
+  }
+  .row{
+    padding:16px 20px;
+  }
 }
 </style>
 </head>
@@ -493,7 +586,7 @@ tbody td:last-child .code-pill{
   </section>
 
   <section class="card" id="lib">
-    <button class="main" type="button" aria-expanded="true" onclick="toggle()">
+    <button class="main" id="toggleBtn" type="button" aria-expanded="true" aria-controls="panel">
       <span class="main-spacer" aria-hidden="true"></span>
       <div class="main-center">
         <h2>Choose the suture</h2>
@@ -505,14 +598,15 @@ tbody td:last-child .code-pill{
     <div class="body-panel" id="panel">
       <div class="search">
         <span class="ic" aria-hidden="true">🔍</span>
+        <label for="q" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Search suture name or pattern</label>
         <input id="q" type="search" placeholder="Search suture name or pattern (e.g. Lembert, Mattress)..." autocomplete="off" />
       </div>
 
-      <div class="filters" id="filters"></div>
+      <div class="filters" id="filters" role="group" aria-label="Filter lessons by pattern"></div>
 
       <div class="count">
         <span id="cnt">Showing 7 of 7 lessons</span>
-        <span>All</span>
+        <span id="activeLabel">All</span>
       </div>
 
       <div class="list" id="list"></div>
@@ -575,28 +669,34 @@ const LESSONS = [
 const CATS = ["All", "Interrupted", "Continuous", "Mattress", "Cross-stitch", "Inverting"];
 let activeCat = "All";
 
+const libEl = document.getElementById("lib");
+const toggleBtn = document.getElementById("toggleBtn");
 const filtersEl = document.getElementById("filters");
 const listEl = document.getElementById("list");
 const qEl = document.getElementById("q");
 const cntEl = document.getElementById("cnt");
+const activeLabelEl = document.getElementById("activeLabel");
 
 function toggle(){
-  const lib = document.getElementById("lib");
-  const btn = lib.querySelector(".main");
-  const open = lib.classList.toggle("collapsed");
-  btn.setAttribute("aria-expanded", String(!open));
+  const isCollapsed = libEl.classList.toggle("collapsed");
+  toggleBtn.setAttribute("aria-expanded", String(!isCollapsed));
 }
 
 function renderFilters(){
-  filtersEl.innerHTML = CATS.map(cat =>
-    `<button type="button" class="chip ${cat === activeCat ? "on" : ""}" onclick="setCat('${cat}')">${cat}</button>`
-  ).join("");
-}
-
-function setCat(cat){
-  activeCat = cat;
-  renderFilters();
-  renderList();
+  filtersEl.innerHTML = "";
+  CATS.forEach(cat => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `chip ${cat === activeCat ? "on" : ""}`;
+    btn.textContent = cat;
+    btn.setAttribute("aria-pressed", String(cat === activeCat));
+    btn.addEventListener("click", () => {
+      activeCat = cat;
+      renderFilters();
+      renderList();
+    });
+    filtersEl.appendChild(btn);
+  });
 }
 
 function renderList(){
@@ -608,6 +708,12 @@ function renderList(){
   });
 
   cntEl.textContent = `Showing ${filtered.length} of ${LESSONS.length} lessons`;
+  activeLabelEl.textContent = activeCat;
+
+  if (!filtered.length){
+    listEl.innerHTML = `<div class="empty-state">No matching suture lessons found. Try another keyword or filter.</div>`;
+    return;
+  }
 
   listEl.innerHTML = filtered.map(item => `
     <a class="row" href="${item.url}" target="_blank" rel="noopener noreferrer">
@@ -619,6 +725,7 @@ function renderList(){
   `).join("");
 }
 
+toggleBtn.addEventListener("click", toggle);
 qEl.addEventListener("input", renderList);
 renderFilters();
 renderList();
