@@ -1,5 +1,3 @@
-[Suture Atlas · Cairo University Veterinary Medicine.html](https://github.com/user-attachments/files/35557646/Suture.Atlas.Cairo.University.Veterinary.Medicine.html)
-<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
