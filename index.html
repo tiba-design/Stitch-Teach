@@ -902,6 +902,16 @@ const waShareLink = document.getElementById("waShareLink");
 const xShareLink = document.getElementById("xShareLink");
 const shareStatus = document.getElementById("shareStatus");
 
+function toSafeYouTubeUrl(rawUrl){
+  const clean = String(rawUrl || "").trim();
+  const watchMatch = clean.match(/[?&]v=([A-Za-z0-9_-]{11})/);
+  const shortMatch = clean.match(/youtu\.be\/([A-Za-z0-9_-]{11})/);
+  const embedMatch = clean.match(/\/embed\/([A-Za-z0-9_-]{11})/);
+  const id = (watchMatch && watchMatch[1]) || (shortMatch && shortMatch[1]) || (embedMatch && embedMatch[1]);
+  if (id) return `https://www.youtube.com/watch?v=${id}`;
+  return clean.startsWith("https://") ? clean : `https://${clean.replace(/^https?:\/\//i, "")}`;
+}
+
 function getShareData(){
   const pageUrl = window.location.href;
   const text = "Stitch & Teach · Veterinary Surgical Suturing Reference (Cairo University)";
@@ -910,17 +920,19 @@ function getShareData(){
 
 function syncShareTargets(){
   const { text, url } = getShareData();
-  shareUrlInput.value = url;
-  waShareLink.href = `https://wa.me/?text=${encodeURIComponent(`${text} - ${url}`)}`;
-  xShareLink.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+  if (shareUrlInput) shareUrlInput.value = url;
+  if (waShareLink) waShareLink.href = `https://wa.me/?text=${encodeURIComponent(`${text} - ${url}`)}`;
+  if (xShareLink) xShareLink.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
 }
 
 function toggle(){
+  if (!libEl || !toggleBtn) return;
   const isCollapsed = libEl.classList.toggle("collapsed");
   toggleBtn.setAttribute("aria-expanded", String(!isCollapsed));
 }
 
 function renderFilters(){
+  if (!filtersEl) return;
   filtersEl.innerHTML = "";
   CATS.forEach(cat => {
     const btn = document.createElement("button");
@@ -938,43 +950,49 @@ function renderFilters(){
 }
 
 function renderList(){
-  const term = qEl.value.trim().toLowerCase();
+  if (!listEl) return;
+  const term = (qEl?.value || "").trim().toLowerCase();
   const filtered = LESSONS.filter(item => {
     const matchCat = activeCat === "All" || item.cat === activeCat;
     const matchTerm = !term || item.title.toLowerCase().includes(term) || item.cat.toLowerCase().includes(term);
     return matchCat && matchTerm;
   });
 
-  cntEl.textContent = `Showing ${filtered.length} of ${LESSONS.length} lessons`;
-  activeLabelEl.textContent = activeCat;
+  if (cntEl) cntEl.textContent = `Showing ${filtered.length} of ${LESSONS.length} lessons`;
+  if (activeLabelEl) activeLabelEl.textContent = activeCat;
 
   if (!filtered.length){
     listEl.innerHTML = `<div class="empty-state">No matching suture lessons found. Try another keyword or filter.</div>`;
     return;
   }
 
-  listEl.innerHTML = filtered.map(item => `
-    <a class="row" href="${item.url}" target="_blank" rel="noopener noreferrer">
-      <span class="num">${item.n}</span>
-      <span class="row-title">${item.title}</span>
-      <span class="pill">${item.cat}</span>
-      <span class="go">▶ YouTube</span>
-    </a>
-  `).join("");
+  listEl.innerHTML = filtered.map(item => {
+    const safeUrl = toSafeYouTubeUrl(item.url);
+    return `
+      <a class="row" href="${safeUrl}" target="_blank" rel="noopener noreferrer">
+        <span class="num">${item.n}</span>
+        <span class="row-title">${item.title}</span>
+        <span class="pill">${item.cat}</span>
+        <span class="go">▶ YouTube</span>
+      </a>
+    `;
+  }).join("");
 }
 
 function openShareModal(){
+  if (!shareModal) return;
   syncShareTargets();
   shareModal.classList.add("open");
   shareModal.setAttribute("aria-hidden", "false");
-  shareStatus.classList.remove("visible");
-  copyLinkBtn.focus();
+  shareStatus?.classList.remove("visible");
+  copyLinkBtn?.focus();
 }
 
 function closeShareModal(){
+  if (!shareModal) return;
   shareModal.classList.remove("open");
   shareModal.setAttribute("aria-hidden", "true");
-  shareFab.focus();
+  shareFab?.focus();
 }
 
 async function handleShareClick(){
@@ -990,38 +1008,38 @@ async function handleShareClick(){
   openShareModal();
 }
 
-shareFab.addEventListener("click", handleShareClick);
-shareClose.addEventListener("click", closeShareModal);
+shareFab?.addEventListener("click", handleShareClick);
+shareClose?.addEventListener("click", closeShareModal);
 
-shareModal.addEventListener("click", (e) => {
+shareModal?.addEventListener("click", (e) => {
   if (e.target === shareModal) closeShareModal();
 });
 
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && shareModal.classList.contains("open")) {
+  if (e.key === "Escape" && shareModal?.classList.contains("open")) {
     closeShareModal();
   }
 });
 
-copyLinkBtn.addEventListener("click", async () => {
-  const link = shareUrlInput.value;
+copyLinkBtn?.addEventListener("click", async () => {
+  const link = shareUrlInput?.value || window.location.href;
   try{
     if (navigator.clipboard && navigator.clipboard.writeText){
       await navigator.clipboard.writeText(link);
-    }else{
+    }else if (shareUrlInput){
       shareUrlInput.select();
       document.execCommand("copy");
     }
-    shareStatus.textContent = "Link copied to clipboard!";
+    if (shareStatus) shareStatus.textContent = "Link copied to clipboard!";
   }catch(_){
-    shareUrlInput.select();
-    shareStatus.textContent = "Select the link above and press Ctrl+C / Cmd+C to copy.";
+    if (shareUrlInput) shareUrlInput.select();
+    if (shareStatus) shareStatus.textContent = "Select the link above and press Ctrl+C / Cmd+C to copy.";
   }
-  shareStatus.classList.add("visible");
+  shareStatus?.classList.add("visible");
 });
 
-toggleBtn.addEventListener("click", toggle);
-qEl.addEventListener("input", renderList);
+toggleBtn?.addEventListener("click", toggle);
+qEl?.addEventListener("input", renderList);
 syncShareTargets();
 renderFilters();
 renderList();
